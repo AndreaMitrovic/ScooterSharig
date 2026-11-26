@@ -4,10 +4,27 @@
 @startuml
 hide empty methods
 
-class MyClass {
-    +MyClass(string)
-    +string SomeProperty [readonly]
-    +bool DoSomething(int)
+class Customer 
+{
+    +string CustomerName()
+    +enum CustomerTier
+    +double CostumerBalance(int)
+    +... CustomerRentScooter(int, double, bool)
 }
+class Scooter
+{
+    +string ScooterName[readonly]
+    +bool ScooterAvailable
+    +int ScooterBattery(bool, int)
+    +int ScooterDistance()
+    +int Price()
+    +int ScooterUsageTime()
+}
+class Manager
+{
+    +string FeedbackToOnlyHosts(string, string, int, int, int)
+}
+    
+
 
 @enduml
