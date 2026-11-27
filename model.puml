@@ -33,4 +33,8 @@ class Ride
     +int TimeOfUsage()
     +string StartAndEnd(bool)
 } 
+Customer "1" --> "*" Ride : bucht
+Customer "1" --> "*" Scooter: nutzt
+Scooter "2" --> "*" Ride : wird genutzt in
+Ride ..> Tier : nutzt
 @enduml
