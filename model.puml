@@ -3,28 +3,34 @@
 ' Replace the example below with your own classes, enums and relationships.
 @startuml
 hide empty methods
-
+ 
+enum Tier {
+    Standard
+    Student
+    Premium
+}
 class Customer 
 {
-    +string CustomerName()
-    +enum CustomerTier
-    +double CostumerBalance(int)
-    +... CustomerRentScooter(int, double, bool)
+    +string Name()
+    +double Balance(int, int)
+    +int TopUp()
+    +bool CanRide(bool, double) 
 }
+ 
 class Scooter
 {
-    +string ScooterName[readonly]
-    +bool ScooterAvailable
-    +int ScooterBattery(bool, int)
-    +int ScooterDistance()
-    +int Price()
-    +int ScooterUsageTime()
+    +string Name [readonly]
+    +bool Available(string, int)
+    +int Battery(bool, int, int)
+    +int Range(int)
+    +int Recharge(int)
 }
-class Manager
+ 
+class Ride
 {
-    +string FeedbackToOnlyHosts(string, string, int, int, int)
-}
-    
-
-
+    +int Distance()
+    +int Price(Tier, int)
+    +int TimeOfUsage()
+    +string StartAndEnd(bool)
+} 
 @enduml
